@@ -819,7 +819,7 @@ export default function HomePage() {
         {/* Background photo as an optimised <Image> (was a CSS background,
             which can't be resized or served as AVIF/WebP). */}
         <Image
-          src="/assets/hero-team-wide.jpg"
+          src="/assets/placeholder-wide.jpg"
           alt=""
           fill
           sizes="100vw"

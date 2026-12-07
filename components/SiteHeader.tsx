@@ -342,7 +342,13 @@ export default function SiteHeader({
      Not reset on close — the panel retracts to the same spot it opened from. */
   useLayoutEffect(() => {
     if (open && headerRef.current) {
-      setPanelTop(Math.round(headerRef.current.getBoundingClientRect().top));
+      /* Below 1200px the open bar pins to top: 16px (.site-header--menu-open),
+         but that class lands a render later — measuring here would catch the
+         bar's pre-pin position and leave a gap above the panel. */
+      const pins = window.matchMedia("(max-width: 1199.98px)").matches;
+      setPanelTop(
+        pins ? 16 : Math.round(headerRef.current.getBoundingClientRect().top),
+      );
     }
   }, [open]);
 
@@ -760,6 +766,8 @@ export default function SiteHeader({
           position: "fixed",
           top: panelTop,
           maxHeight: `calc(100vh - ${panelTop + 20}px)`,
+          /* Read by the dvh max-height override in globals.css. */
+          ["--panel-top" as string]: `${panelTop}px`,
           zIndex: 49,
           background: "#FFFFFF",
           boxShadow: "0 24px 64px rgba(10,18,36,0.28)",

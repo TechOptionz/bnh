@@ -23,12 +23,12 @@ export const C = {
  *  `metadataBase`, canonical URLs, Open Graph, robots and the sitemap. */
 export const SITE_URL = "https://www.jca-bnh.com.au";
 export const SITE_NAME = "JCA-BNH";
-/** Default social-share image (team photo, landscape) for pages without one. */
+/** Default social-share image (landscape) for pages without one. */
 export const OG_IMAGE = {
-  url: "/assets/about-team-group.jpg",
+  url: "/assets/placeholder-about-hero.jpg",
   width: 1672,
   height: 941,
-  alt: "The JCA-BNH team",
+  alt: "JCA-BNH",
 };
 
 export const BOOKING_URL =

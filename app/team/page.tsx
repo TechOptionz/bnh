@@ -76,8 +76,8 @@ export default function TeamPage() {
             Hands-on. Always.
           </h1>
           <Image
-            src="/assets/hero-team-wide.jpg"
-            alt="The JCA-BNH team"
+            src="/assets/placeholder-wide.jpg"
+            alt="Laptop on a timber table"
             width={1942}
             height={809}
             sizes="(max-width: 1200px) 90vw, 1200px"

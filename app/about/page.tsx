@@ -212,8 +212,8 @@ export default function AboutPage() {
       <section style={{ background: "#FFFFFF", padding: "clamp(52px,8vw,72px) 5vw 0" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <Image
-            src="/assets/about-team-group.jpg"
-            alt="The JCA-BNH team together"
+            src="/assets/placeholder-about-hero.jpg"
+            alt="Working at a laptop on a timber desk"
             width={1672}
             height={941}
             sizes="(max-width: 1200px) 90vw, 1200px"
@@ -290,8 +290,8 @@ export default function AboutPage() {
             />
           </div>
           <AccentImage
-            src="/assets/about-team-meeting.jpg"
-            alt="JCA-BNH team members in a meeting"
+            src="/assets/placeholder-about-split.jpg"
+            alt="Laptop and an open notebook on a desk"
             ratio="3 / 2"
             corner="right"
           />
@@ -322,8 +322,8 @@ export default function AboutPage() {
           }}
         >
           <AccentImage
-            src="/assets/about-ceo-standing.jpg"
-            alt="Nayyar Hayat, CEO of JCA-BNH"
+            src="/assets/placeholder-about-portrait.jpg"
+            alt="Glasses resting on a laptop on a timber desk"
             corner="right"
           />
           <div>

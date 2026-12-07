@@ -1408,6 +1408,14 @@ body {
   }
 }
 
+/* Dynamic viewport height keeps the panel's bottom edge above a phone's
+   URL bar; the inline 100vh value stays as the fallback. */
+@supports (height: 100dvh) {
+  .mega-panel {
+    max-height: calc(100dvh - var(--panel-top, 16px) - 20px) !important;
+  }
+}
+
 /* Mega-menu panel: smaller gutters; top padding still clears the bar. */
 @media (max-width: 700px) {
   .mega-panel {
@@ -1422,7 +1430,7 @@ body {
 .back-to-top {
   position: fixed;
   left: 22px;
-  bottom: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   width: 46px;
   height: 46px;
@@ -1450,7 +1458,7 @@ body {
 @media (max-width: 640px) {
   .back-to-top {
     left: 14px;
-    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     width: 42px;
     height: 42px;
   }
@@ -1560,9 +1568,10 @@ body {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   /* Stack: headline block first, cyan booking card in flow below it —
-     instead of the absolute card overlapping the copy. */
+     instead of the absolute card overlapping the copy. Starts at 860px
+     because the card reaches the headline anywhere below that. */
   .home-hero {
     flex-direction: column;
     align-items: stretch !important;
@@ -1586,8 +1595,9 @@ body {
 /* --- team member profile -------------------------------------------------- */
 
 /* Single-column: the portrait no longer hangs over the next section and the
-   sidebar card stretches to the content width. */
-@media (max-width: 700px) {
+   sidebar card stretches to the content width. 804px is where the page's
+   auto-fit grid (2 × 320px columns + 84px gap in 90vw) drops to one column. */
+@media (max-width: 804px) {
   .member-hero-copy {
     padding-bottom: 20px !important;
   }
